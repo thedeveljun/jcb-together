@@ -235,7 +235,7 @@ thead.stuck th{box-shadow:inset 0 -1px 0 var(--line-strong),0 6px 8px -6px rgba(
         <tfoot id="inFoot"></tfoot>
       </table>
     </div>
-    <p class="hint">정청비음 신규는 신규렌탈 중 정수기·청정기·비데·음식물처리기 건수입니다. 관리계정은 생산율 점프업 계산에만 씁니다.</p>
+    <p class="hint">정청비음 신규는 신규렌탈 중 정수기·청정기·비데·음식물처리기 건수입니다. 신규렌탈보다 많이 입력하면 빨간색으로 표시되고 보너스는 신규렌탈 건수까지만 인정합니다. 관리계정은 생산율 점프업 계산에만 씁니다.</p>
 
     <div class="tools">
       <button class="btn" type="button" id="btnEdit">직원 추가·수정</button>
@@ -330,7 +330,7 @@ thead.stuck th{box-shadow:inset 0 -1px 0 var(--line-strong),0 6px 8px -6px rgba(
     </div>
     <p class="foot">자세한 사항은 본부 안내 공지를 따릅니다. 3.6.9 보너스는 3.6.9 점프업을 받는 경우(환산 4건 이상)에만 지급됩니다.</p>
   </section>
-  <p class="foot" id="appVer">앱 버전 2026.12.02</p>
+  <p class="foot" id="appVer">앱 버전 2026.12.02-2</p>
 </div>
 
 <script>
@@ -354,8 +354,9 @@ thead.stuck th{box-shadow:inset 0 -1px 0 var(--line-strong),0 6px 8px -6px rgba(
     var a369 = h2 * p / 2;
     /* 3.6.9 보너스: 3.6.9 점프업 수혜(p > 0)일 때만, 정청비음 건수로 정액 */
     var jcb = 0;
-    if(p > 0){ for(var b=0;b<BONUS.length;b++){ if(m.j >= BONUS[b][0]){ jcb = BONUS[b][1]; break; } } }
-    var bonusBlocked = !p && m.j >= BONUS_MIN;
+    var jOk = Math.min(m.j, m.n);  /* 정청비음은 신규렌탈의 일부 → 신규 건수까지만 인정 */
+    if(p > 0){ for(var b=0;b<BONUS.length;b++){ if(jOk >= BONUS[b][0]){ jcb = BONUS[b][1]; break; } } }
+    var bonusBlocked = !p && jOk >= BONUS_MIN;
     var syRate = m.m > 0 ? (h2/2) / m.m * 100 : null;
     var syPrice = 0, syReason = '';
     if(!m.ilban) syReason = '일반코디 아님';
@@ -374,36 +375,14 @@ thead.stuck th{box-shadow:inset 0 -1px 0 var(--line-strong),0 6px 8px -6px rgba(
   function hwTxt(h2){ return h2 % 2 ? (h2/2).toFixed(1) : String(h2/2); }
   function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
 
-  function nextHints(m, c){
-    var out = [];
-    var asc = TIERS369.slice().reverse();
-    for(var i=0;i<asc.length && !c.atCap;i++){
-      if(c.h2 < asc[i][0]*2){
-        var need = (asc[i][0]*2 - c.h2)/2;
-        out.push('환산 ' + need + '건 더 하면 3.6.9 단가 ' + man(asc[i][1]) + (c.p ? '' : '부터 지급'));
-        break;
-      }
-    }
-    for(var bb=BONUS.length-1;bb>=0;bb--){ if(m.j < BONUS[bb][0]){ out.push('정청비음 ' + (BONUS[bb][0] - m.j) + '건 더 하면 보너스 ' + man(BONUS[bb][1])); break; } }
-    if(m.ilban && m.m > 0){
-      for(var k=SY_LEVELS.length-1;k>=0;k--){
-        var lv = SY_LEVELS[k][0];
-        if(c.syPrice >= SY_LEVELS[k][1]) continue;
-        var target2 = Math.max(Math.ceil(lv*2*m.m/100), 14);
-        if(target2 > c.h2){ out.push('환산 ' + ((target2 - c.h2)/2) + '건 더 하면 생산율 ' + lv + '% 구간'); }
-        break;
-      }
-    }
-    return out.slice(0,3);
-  }
-
   /* ── 상태 ── */
   var SAMPLE = [
     ['박행신',4,6,0,2,236],['강승임',10,2,0,5,250],['박일녀',17,15,1,10,283],['임병순',2,5,0,1,239],
     ['김태효',3,3,1,3,234],['전숙경',10,6,0,6,228],['이은이',7,2,0,4,146],['우영미',13,7,0,8,275]
   ];
   var uid = 1;
-  function mk(name,n,r,s,j,mg){ return {id:uid++, name:name, n:n||0, r:r||0, s:s||0, j:j||0, m:mg||0, ilban:true}; }
+  function cnt(v){ v = Math.floor(Number(v)); return (isFinite(v) && v > 0) ? Math.min(v, 9999) : 0; }
+  function mk(name,n,r,s,j,mg){ return {id:uid++, name:(String(name == null ? '' : name).trim() || '이름 없음').slice(0,10), n:cnt(n), r:cnt(r), s:cnt(s), j:cnt(j), m:cnt(mg), ilban:true}; }
   var state = { example:true, members: SAMPLE.map(function(a){ return mk.apply(null,a); }) };
 
   function load(){
@@ -415,7 +394,7 @@ thead.stuck th{box-shadow:inset 0 -1px 0 var(--line-strong),0 6px 8px -6px rgba(
       if(carry && d && d.example) return;
       if(d && Array.isArray(d.members)){
         state.example = carry ? false : !!d.example;
-        state.members = d.members.map(function(x){ var o = carry ? mk(x.name,0,0,0,0,x.m) : mk(x.name,x.n,x.r,x.s,x.j,x.m); o.ilban = x.ilban !== false; return o; });
+        state.members = d.members.filter(function(x){ return x && typeof x === 'object'; }).map(function(x){ var o = carry ? mk(x.name,0,0,0,0,x.m) : mk(x.name,x.n,x.r,x.s,x.j,x.m); o.ilban = x.ilban !== false; return o; });
         if(carry) save();
       }
     }catch(e){}
@@ -462,15 +441,17 @@ thead.stuck th{box-shadow:inset 0 -1px 0 var(--line-strong),0 6px 8px -6px rgba(
   document.getElementById('inBody').addEventListener('input', function(e){
     var el = e.target; if(!el.dataset || !el.dataset.f) return;
     var tr = el.closest('tr'); var m = state.members[+tr.dataset.i]; if(!m) return;
-    var v = parseInt(el.value, 10); m[el.dataset.f] = (isNaN(v) || v < 0) ? 0 : Math.min(v, 9999);
+    m[el.dataset.f] = cnt(el.value);
     save(); updateLive();
+  });
+  document.getElementById('inBody').addEventListener('change', function(e){
+    var el = e.target; if(!el.dataset || !el.dataset.f) return;
+    var m = state.members[+el.closest('tr').dataset.i]; if(!m) return;
+    el.value = m[el.dataset.f] || '';
   });
   document.getElementById('inBody').addEventListener('focusin', function(e){ if(e.target.select) e.target.select(); });
 
   /* ── 결과 카드 ── */
-  function line(k, v, vNone, d){
-    return '<div class="ln"><span class="k">'+k+'</span><span class="v'+(vNone?' none':'')+'">'+v+'</span>'+(d?'<span class="d">'+d+'</span>':'')+'</div>';
-  }
   function cell(amount, sub, noneTxt){
     var v = amount > 0 ? '<span class="r-v">'+Math.round(amount).toLocaleString('ko-KR')+'</span>' : '<span class="r-v none">'+(noneTxt||'-')+'</span>';
     return '<td>'+v+(sub?'<span class="r-s">'+sub+'</span>':'')+'</td>';
