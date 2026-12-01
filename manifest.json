@@ -1,7 +1,7 @@
 {
-  "name": "3.6.9 & 정청비 투게더",
-  "short_name": "정청비 투게더",
-  "description": "2026년 10월 3.6.9 점프업·정청비 투게더·생산율 점프업 지급 예상 계산기",
+  "name": "3.6.9 보너스 프로모션",
+  "short_name": "3.6.9 보너스",
+  "description": "2026년 12월 [본부] 코디 3.6.9 점프업·3.6.9 보너스(정액)·생산율 점프업 지급 예상 계산기",
   "lang": "ko",
   "start_url": "./",
   "scope": "./",
@@ -10,9 +10,29 @@
   "background_color": "#F4F4F1",
   "theme_color": "#F4F4F1",
   "icons": [
-    {"src": "icons/icon2-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
-    {"src": "icons/icon2-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
-    {"src": "icons/icon2-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable"},
-    {"src": "icons/icon2-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+    {
+      "src": "icons/icon2-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon2-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon2-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icons/icon2-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }

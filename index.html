@@ -7,13 +7,13 @@
 <meta name="theme-color" content="#121316" media="(prefers-color-scheme: dark)">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="정청비 투게더">
+<meta name="apple-mobile-web-app-title" content="3.6.9 보너스">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icons/favicon2.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon2.png">
 <style>html{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
-<title>3.6.9 정청비 투게더</title>
+<title>3.6.9 보너스 프로모션</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
@@ -187,9 +187,9 @@ thead.stuck th{box-shadow:inset 0 -1px 0 var(--line-strong),0 6px 8px -6px rgba(
 
 <div class="wrap">
   <header class="head">
-    <div class="eyebrow">CL영업기획팀 · 2026년 10월 한정</div>
-    <h1>3.6.9 &amp; <span class="hl">정청비 투게더</span></h1>
-    <div class="sub">3.6.9 점프업 · 정청비 투게더 · 생산율 점프업(일반코디) 지급 예상</div>
+    <div class="eyebrow">[본부] 코디 · 2026년 12월 한정</div>
+    <h1>3.6.9 <span class="hl">보너스 프로모션</span></h1>
+    <div class="sub">3.6.9 점프업 · 3.6.9 보너스(정액) · 생산율 점프업(일반코디) 지급 예상</div>
   </header>
 
   <section class="summary" aria-label="팀 합계">
@@ -197,9 +197,9 @@ thead.stuck th{box-shadow:inset 0 -1px 0 var(--line-strong),0 6px 8px -6px rgba(
     <span class="sum-total" id="sumTotal">0<small>원</small></span>
     <ul class="sum-list">
       <li><span>3.6.9 점프업</span><b id="sum369">0원</b></li>
-      <li><span>정청비 투게더</span><b id="sumJcb">0원</b></li>
+      <li><span>3.6.9 보너스</span><b id="sumJcb">0원</b></li>
       <li><span>생산율 점프업</span><b id="sumSy">0원</b></li>
-      <li class="meta"><span>팀 환산건수 · 정청비</span><b id="sumCnt">0건 · 0건</b></li>
+      <li class="meta"><span>팀 환산건수 · 정청비음</span><b id="sumCnt">0건 · 0건</b></li>
     </ul>
   </section>
 
@@ -226,7 +226,7 @@ thead.stuck th{box-shadow:inset 0 -1px 0 var(--line-strong),0 6px 8px -6px rgba(
             <th>신규<br>렌탈</th>
             <th>재렌탈</th>
             <th>자가<wbr>관리<br>재렌탈</th>
-            <th><span class="hl">정청비</span><br>신규</th>
+            <th><span class="hl">정청<wbr>비음</span><br>신규</th>
             <th>관리<br>계정</th>
             <th>환산<wbr>건수</th>
           </tr>
@@ -235,7 +235,7 @@ thead.stuck th{box-shadow:inset 0 -1px 0 var(--line-strong),0 6px 8px -6px rgba(
         <tfoot id="inFoot"></tfoot>
       </table>
     </div>
-    <p class="hint">정청비 신규는 신규렌탈 중 정수기·청정기·비데 건수입니다(제습기 제외). 관리계정은 생산율 점프업 계산에만 씁니다.</p>
+    <p class="hint">정청비음 신규는 신규렌탈 중 정수기·청정기·비데·음식물처리기 건수입니다. 관리계정은 생산율 점프업 계산에만 씁니다.</p>
 
     <div class="tools">
       <button class="btn" type="button" id="btnEdit">직원 추가·수정</button>
@@ -246,7 +246,7 @@ thead.stuck th{box-shadow:inset 0 -1px 0 var(--line-strong),0 6px 8px -6px rgba(
         <input type="text" id="newName" placeholder="새 직원 이름" maxlength="10">
         <button class="btn primary" type="button" id="btnAdd">추가</button>
       </div>
-      <div class="ed-note">‘일반코디’를 끄면 생산율 점프업에서만 빠집니다. 3.6.9와 정청비 투게더는 그대로 계산합니다.</div>
+      <div class="ed-note">‘일반코디’를 끄면 생산율 점프업에서만 빠집니다. 3.6.9와 3.6.9 보너스는 그대로 계산합니다.</div>
       <div class="tools">
         <button class="btn danger" type="button" id="btnWipe">숫자 모두 지우기</button>
         <button class="btn" type="button" id="btnClose">닫기</button>
@@ -258,11 +258,11 @@ thead.stuck th{box-shadow:inset 0 -1px 0 var(--line-strong),0 6px 8px -6px rgba(
   <section class="panel" id="panel-result" hidden>
     <div class="tbl-scroll">
       <table class="res">
-        <thead><tr><th class="rn">이름 · 합계</th><th>3.6.9</th><th><span class="hl">투게더</span></th><th>생산율</th></tr></thead>
+        <thead><tr><th class="rn">이름 · 합계</th><th>3.6.9</th><th><span class="hl">보너스</span></th><th>생산율</th></tr></thead>
         <tbody id="resBody"></tbody>
       </table>
     </div>
-    <p class="hint">금액 단위는 원입니다. 금액 아래 작은 글씨는 계산 근거(환산건수×단가, 정청비 건수·가중치, 생산율)입니다.</p>
+    <p class="hint">금액 단위는 원입니다. 금액 아래 작은 글씨는 계산 근거(환산건수×단가, 정청비음 건수, 생산율)입니다.</p>
   </section>
 
   <!-- 기준표 -->
@@ -292,24 +292,25 @@ thead.stuck th{box-shadow:inset 0 -1px 0 var(--line-strong),0 6px 8px -6px rgba(
     </div>
 
     <div class="rule">
-      <h2><span class="hl">정청비 투게더</span><small>추가</small></h2>
+      <h2><span class="hl">3.6.9 보너스</span><small>정액 · 12월 신설</small></h2>
       <ul>
-        <li>대상 상품: 정수기·청정기·비데 신규렌탈 전체 (제습기 제외)</li>
-        <li>무엇을 팔아도 1건당 가중치 10%씩 적립, 4건부터 적용</li>
-        <li>최대 가중치 100%</li>
-        <li>정청비 10건 이상이면 기준금액의 100% 전액을 추가 지급</li>
-        <li>기준금액 = 3.6.9 금액 (20건 MAX 100만원), 추가 수수료는 3.6.9와 별도 지급</li>
+        <li>대상: CL 일반/법인 코디(코닥), 신규렌탈 1건 이상</li>
+        <li>조건: 3.6.9 점프업 수혜인원(환산 4건 이상) 중 아래 표 달성 시</li>
+        <li>대상 제품: 정수기·청정기·비데·음식물처리기 신규렌탈</li>
       </ul>
-      <div class="formula">추가지급 = 3.6.9 최종수혜금액 × 정청비 건수 가중치</div>
-      <div class="tscroll">
-        <table>
-          <thead><tr><th>정청비</th><th>4건</th><th>5건</th><th>6건</th><th>7건</th><th>8건</th><th>9건</th><th>10건~</th></tr></thead>
-          <tbody><tr><td>가중치</td><td>40%</td><td>50%</td><td>60%</td><td>70%</td><td>80%</td><td>90%</td><td class="money"><span class="hl">100%</span></td></tr></tbody>
-        </table>
-      </div>
+      <table>
+        <thead><tr><th>정청비음 신규</th><th>정액수수료 (일반코디)</th></tr></thead>
+        <tbody>
+          <tr><td>0~5건</td><td class="na">-</td></tr>
+          <tr><td>6~7건</td><td class="money">12만원</td></tr>
+          <tr><td>8~9건</td><td class="money">18만원</td></tr>
+          <tr><td>10건 이상</td><td class="money"><span class="hl">최대 25만원</span></td></tr>
+        </tbody>
+      </table>
       <ul>
-        <li>10건 이상은 두배 지급 · 대상 코디·코닥 · 기간 2026년 10월(1개월)</li>
-        <li>판매 우수자는 별도 추가보상</li>
+        <li>3.6.9 금액과 관계없이 건수에 따라 정해진 금액을 지급</li>
+        <li>수수료 정기 지급일에 3.6.9 수수료 항목에 포함해 함께 지급</li>
+        <li>기간: 2026년 12월 한정 (1개월 운영 후 폐지)</li>
       </ul>
     </div>
 
@@ -327,20 +328,22 @@ thead.stuck th{box-shadow:inset 0 -1px 0 var(--line-strong),0 6px 8px -6px rgba(
       <div class="formula">환산생산율 = 환산건수 ÷ 관리계정 × 100</div>
       <div class="formula">생산율 금액 = 환산건수 × 단가 (7건 이상, 3% 이상 달성 시)</div>
     </div>
-    <p class="foot">자세한 사항은 점프업 안내 공지를 따릅니다. 정청비 투게더 추가 수수료 = 기준금액(3.6.9 금액, 최대 100만원) × 가중치이며, 3.6.9·생산율 점프업과 별도로 지급됩니다.</p>
+    <p class="foot">자세한 사항은 본부 안내 공지를 따릅니다. 3.6.9 보너스는 3.6.9 점프업을 받는 경우(환산 4건 이상)에만 지급됩니다.</p>
   </section>
-  <p class="foot" id="appVer">앱 버전 2026.11.10</p>
+  <p class="foot" id="appVer">앱 버전 2026.12.02</p>
 </div>
 
 <script>
 (function(){
   'use strict';
-  var KEY = 'jcb-together-2610';
+  /* 12월 프로모션은 새 저장공간 사용: 처음 열면 이름·일반코디·관리계정만 가져오고 실적 숫자는 0에서 시작 (10~11월 기록은 기기에 그대로 보관) */
+  var KEY = 'jcb-together-2612', OLD_KEY = 'jcb-together-2610';
 
   /* ── 규칙 (금액은 원 단위 정수) ── */
   var TIERS369 = [[20,50000],[15,45000],[11,39000],[7,33000],[4,27000]];
   var SY_LEVELS = [[7,45000],[5,35000],[3,20000]];
-  var JCB_MIN = 4, JCB_MAX = 10, JCB_CAP = 1000000;
+  /* 12월 3.6.9 보너스(정액): 정청비음 신규 6·8·10건 이상 → 12·18·25만원 (3.6.9 수혜자만) */
+  var BONUS = [[10,250000],[8,180000],[6,120000]], BONUS_MIN = 6;
 
   /* 환산건수는 0.5 단위 → 두 배 값(정수)으로 다뤄 오차 없이 계산 */
   function hw2(m){ return m.n*2 + m.r + m.s*2; }
@@ -348,11 +351,11 @@ thead.stuck th{box-shadow:inset 0 -1px 0 var(--line-strong),0 6px 8px -6px rgba(
 
   function calc(m){
     var h2 = hw2(m), p = price369(h2);
-    /* 공식 조건표: 추가 수수료 = 기준금액 × 정청비 가중치
-       기준금액 = 3.6.9 금액 (20건 MAX 100만원), 3.6.9 금액과 별도로 지급 */
-    var a369 = h2 * p / 2, base = Math.min(a369, JCB_CAP);
-    var j = m.j, w = j >= JCB_MIN ? Math.min(j, JCB_MAX) * 10 : 0;
-    var jcb = base * w / 100;
+    var a369 = h2 * p / 2;
+    /* 3.6.9 보너스: 3.6.9 점프업 수혜(p > 0)일 때만, 정청비음 건수로 정액 */
+    var jcb = 0;
+    if(p > 0){ for(var b=0;b<BONUS.length;b++){ if(m.j >= BONUS[b][0]){ jcb = BONUS[b][1]; break; } } }
+    var bonusBlocked = !p && m.j >= BONUS_MIN;
     var syRate = m.m > 0 ? (h2/2) / m.m * 100 : null;
     var syPrice = 0, syReason = '';
     if(!m.ilban) syReason = '일반코디 아님';
@@ -363,7 +366,7 @@ thead.stuck th{box-shadow:inset 0 -1px 0 var(--line-strong),0 6px 8px -6px rgba(
       if(!syPrice) syReason = '생산율 3% 미달';
     }
     var sy = h2 * syPrice / 2;
-    return { h2:h2, p:p, a369:a369, cap369: false, w:w, jcb:jcb, capped: w > 0 && a369 > JCB_CAP, atCap: false, syRate:syRate, syPrice:syPrice, sy:sy, syReason:syReason, total:a369+jcb+sy };
+    return { h2:h2, p:p, a369:a369, cap369: false, jcb:jcb, bonusBlocked:bonusBlocked, atCap: false, syRate:syRate, syPrice:syPrice, sy:sy, syReason:syReason, total:a369+jcb+sy };
   }
 
   function won(n){ return Math.round(n).toLocaleString('ko-KR') + '원'; }
@@ -381,8 +384,7 @@ thead.stuck th{box-shadow:inset 0 -1px 0 var(--line-strong),0 6px 8px -6px rgba(
         break;
       }
     }
-    if(m.j < JCB_MIN) out.push('정청비 ' + (JCB_MIN - m.j) + '건 더 하면 투게더 40% 시작');
-    else if(m.j < JCB_MAX && !c.atCap) out.push('정청비 1건 더 하면 가중치 ' + (c.w + 10) + '%');
+    for(var bb=BONUS.length-1;bb>=0;bb--){ if(m.j < BONUS[bb][0]){ out.push('정청비음 ' + (BONUS[bb][0] - m.j) + '건 더 하면 보너스 ' + man(BONUS[bb][1])); break; } }
     if(m.ilban && m.m > 0){
       for(var k=SY_LEVELS.length-1;k>=0;k--){
         var lv = SY_LEVELS[k][0];
@@ -406,12 +408,15 @@ thead.stuck th{box-shadow:inset 0 -1px 0 var(--line-strong),0 6px 8px -6px rgba(
 
   function load(){
     try{
-      var raw = localStorage.getItem(KEY);
+      var raw = localStorage.getItem(KEY), carry = false;
+      if(!raw){ raw = localStorage.getItem(OLD_KEY); carry = !!raw; }
       if(!raw) return;
       var d = JSON.parse(raw);
+      if(carry && d && d.example) return;
       if(d && Array.isArray(d.members)){
-        state.example = !!d.example;
-        state.members = d.members.map(function(x){ var o = mk(x.name,x.n,x.r,x.s,x.j,x.m); o.ilban = x.ilban !== false; return o; });
+        state.example = carry ? false : !!d.example;
+        state.members = d.members.map(function(x){ var o = carry ? mk(x.name,0,0,0,0,x.m) : mk(x.name,x.n,x.r,x.s,x.j,x.m); o.ilban = x.ilban !== false; return o; });
+        if(carry) save();
       }
     }catch(e){}
   }
@@ -420,7 +425,7 @@ thead.stuck th{box-shadow:inset 0 -1px 0 var(--line-strong),0 6px 8px -6px rgba(
   }
 
   /* ── 입력표 ── */
-  var FIELDS = [['n','','신규렌탈'],['r','','재렌탈'],['s','','자가관리 재렌탈'],['j','j','정청비 신규'],['m','mg','관리계정']];
+  var FIELDS = [['n','','신규렌탈'],['r','','재렌탈'],['s','','자가관리 재렌탈'],['j','j','정청비음 신규'],['m','mg','관리계정']];
   function renderInput(){
     var html = '';
     state.members.forEach(function(m, i){
@@ -477,7 +482,7 @@ thead.stuck th{box-shadow:inset 0 -1px 0 var(--line-strong),0 6px 8px -6px rgba(
       var c = calc(m);
       var hwShow = c.h2 ? hwTxt(c.h2) : '0';
       var s369 = c.p ? hwShow+'건×'+manShort(c.p)+(c.cap369?'<br><span class="cap">한도</span>':'') : hwShow+'건';
-      var sj = c.w ? m.j+'건·'+c.w+'%'+(c.capped?'<br><span class="cap">한도</span>':'') : m.j+'건';
+      var sj = m.j+'건', jNone = c.bonusBlocked ? '3.6.9 미달' : '-';
       var rate = c.syRate === null ? '' : c.syRate.toFixed(2)+'%';
       var ssy = '', syNone = '-';
       if(!m.ilban) syNone = '대상 아님';
@@ -485,8 +490,8 @@ thead.stuck th{box-shadow:inset 0 -1px 0 var(--line-strong),0 6px 8px -6px rgba(
       else { ssy = rate; if(!c.syPrice) syNone = c.h2 < 14 ? '7건 미만' : '3% 미달'; }
       html += '<tr>'+
         '<td class="rn"><span class="r-nm">'+esc(m.name)+'</span><span class="r-tot'+(c.total?'':' zero')+'">'+won(c.total)+'</span>'+
-          (m.j > m.n ? '<span class="r-warn">정청비 &gt; 신규</span>' : '')+'</td>'+
-        cell(c.a369, s369)+cell(c.jcb, sj)+cell(c.sy, ssy, syNone)+
+          (m.j > m.n ? '<span class="r-warn">정청비음 &gt; 신규</span>' : '')+'</td>'+
+        cell(c.a369, s369)+cell(c.jcb, sj, jNone)+cell(c.sy, ssy, syNone)+
       '</tr>';
     });
     document.getElementById('resBody').innerHTML = html;
