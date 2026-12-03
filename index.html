@@ -82,8 +82,8 @@ h1{font-family:var(--f-title);font-weight:700;font-size:clamp(28px,7.2vw,38px);l
 
 /* 탭 */
 .tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:6px}
-.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--sunk);border-radius:12px;padding:4px;gap:4px}
-.tab{background:none;border:0;border-radius:9px;padding:9px 6px;font-size:14.5px;font-weight:600;color:var(--muted);cursor:pointer;line-height:1.3}
+.seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--sunk);border-radius:12px;padding:4px;gap:4px}
+.tab{background:none;border:0;border-radius:9px;padding:9px 2px;white-space:nowrap;letter-spacing:-.03em;font-size:14px;font-weight:600;color:var(--muted);cursor:pointer;line-height:1.3}
 .tab[aria-selected="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
 .panel{display:grid;gap:12px}
 
@@ -179,6 +179,19 @@ table.res td:last-child,table.res th:last-child{padding-right:10px}
 /* 표 제목줄 고정: 탭 바로 아래에 붙어 있도록 (스크립트가 위치를 맞춤) */
 table.in thead th,table.res thead th{background:var(--surface);position:relative;z-index:2;will-change:transform}
 table.in thead th.nm{z-index:3}
+/* 분기스탬프 표 */
+table.in.stamp th.nm{width:21%}
+table.in.stamp th:last-child{width:22%}
+table.in.stamp td{padding:4px 2px}
+.sel{width:100%;max-width:60px;border:1px solid var(--line);border-radius:8px;background:var(--sunk);color:var(--muted);padding:5px 0;font:inherit;font-weight:600;font-size:14px;text-align:center;text-align-last:center;-webkit-appearance:none;appearance:none;cursor:pointer}
+.sel.on{color:var(--ink);border-color:var(--accent);background:var(--accent-soft)}
+.tier{font-weight:700}
+.tier.none{color:var(--muted);font-weight:500}
+.st-k{font-weight:700}
+.st-k.ok{color:var(--accent)}
+.st-amt{font-weight:700;white-space:nowrap;letter-spacing:-.01em}
+.st-amt.none{color:var(--muted);font-weight:500}
+table.in.stamp td.nm .tag{color:var(--neg);border-color:var(--neg)}
 thead.stuck th{box-shadow:inset 0 -1px 0 var(--line-strong),0 6px 8px -6px rgba(0,0,0,.18)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -187,9 +200,9 @@ thead.stuck th{box-shadow:inset 0 -1px 0 var(--line-strong),0 6px 8px -6px rgba(
 
 <div class="wrap">
   <header class="head">
-    <div class="eyebrow">[본부] 코디 · 2026년 12월 한정</div>
+    <div class="eyebrow">CL영업기획팀 · [본부] · 2026년 12월</div>
     <h1>3.6.9 <span class="hl">보너스 프로모션</span></h1>
-    <div class="sub">3.6.9 점프업 · 3.6.9 보너스(정액) · 생산율 점프업(일반코디) 지급 예상</div>
+    <div class="sub">3.6.9 점프업 · 3.6.9 보너스(정액) · 생산율 점프업 · 분기스탬프 지급 예상</div>
   </header>
 
   <section class="summary" aria-label="팀 합계">
@@ -212,6 +225,7 @@ thead.stuck th{box-shadow:inset 0 -1px 0 var(--line-strong),0 6px 8px -6px rgba(
     <div class="seg" role="tablist">
       <button class="tab" role="tab" id="tab-input" aria-selected="true" data-tab="input">실적 입력</button>
       <button class="tab" role="tab" id="tab-result" aria-selected="false" data-tab="result">개인별 결과</button>
+      <button class="tab" role="tab" id="tab-stamp" aria-selected="false" data-tab="stamp">분기스탬프</button>
       <button class="tab" role="tab" id="tab-rule" aria-selected="false" data-tab="rule">기준표</button>
     </div>
   </nav>
@@ -225,7 +239,6 @@ thead.stuck th{box-shadow:inset 0 -1px 0 var(--line-strong),0 6px 8px -6px rgba(
             <th class="nm">이름</th>
             <th>신규<br>렌탈</th>
             <th>재렌탈</th>
-            <th>자가<wbr>관리<br>재렌탈</th>
             <th><span class="hl">정청<wbr>비음</span><br>신규</th>
             <th>관리<br>계정</th>
             <th>환산<wbr>건수</th>
@@ -235,7 +248,7 @@ thead.stuck th{box-shadow:inset 0 -1px 0 var(--line-strong),0 6px 8px -6px rgba(
         <tfoot id="inFoot"></tfoot>
       </table>
     </div>
-    <p class="hint">정청비음 신규는 신규렌탈 중 정수기·청정기·비데·음식물처리기 건수입니다. 신규렌탈보다 많이 입력하면 빨간색으로 표시되고 보너스는 신규렌탈 건수까지만 인정합니다. 관리계정은 생산율 점프업 계산에만 씁니다.</p>
+    <p class="hint">12월부터 자가관리 재렌탈은 추가 환산이 끝나 재렌탈과 같은 0.5건입니다. 재렌탈 칸에 함께 입력하세요. 정청비음 신규는 신규렌탈 중 정수기·청정기·비데·음식물처리기 건수입니다. 신규렌탈보다 많이 입력하면 빨간색으로 표시되고 보너스는 신규렌탈 건수까지만 인정합니다. 관리계정은 생산율 점프업 계산에만 씁니다.</p>
 
     <div class="tools">
       <button class="btn" type="button" id="btnEdit">직원 추가·수정</button>
@@ -246,7 +259,7 @@ thead.stuck th{box-shadow:inset 0 -1px 0 var(--line-strong),0 6px 8px -6px rgba(
         <input type="text" id="newName" placeholder="새 직원 이름" maxlength="10">
         <button class="btn primary" type="button" id="btnAdd">추가</button>
       </div>
-      <div class="ed-note">‘일반코디’를 끄면 생산율 점프업에서만 빠집니다. 3.6.9와 3.6.9 보너스는 그대로 계산합니다.</div>
+      <div class="ed-note">‘일반코디’를 끄면 생산율 점프업과 분기스탬프에서 빠집니다. 3.6.9와 3.6.9 보너스는 그대로 계산합니다.</div>
       <div class="tools">
         <button class="btn danger" type="button" id="btnWipe">숫자 모두 지우기</button>
         <button class="btn" type="button" id="btnClose">닫기</button>
@@ -265,6 +278,23 @@ thead.stuck th{box-shadow:inset 0 -1px 0 var(--line-strong),0 6px 8px -6px rgba(
     <p class="hint">금액 단위는 원입니다. 금액 아래 작은 글씨는 계산 근거(환산건수×단가, 정청비음 건수, 생산율)입니다.</p>
   </section>
 
+  <!-- 분기스탬프 -->
+  <section class="panel" id="panel-stamp" hidden>
+    <section class="summary" aria-label="분기스탬프 합계">
+      <span class="sum-label">분기스탬프 수혜 예상 합계 (10~12월)</span>
+      <span class="sum-total" id="stampTotal">0<small>원</small></span>
+      <ul class="sum-list"><li class="meta"><span>지급 대상 (스탬프 2회 이상)</span><b id="stampWho">0명</b></li></ul>
+    </section>
+    <div class="tbl-scroll">
+      <table class="in stamp">
+        <thead><tr><th class="nm">이름</th><th>10월</th><th>11월</th><th>12월<br>(자동)</th><th>스탬프</th><th>수혜<br>총액</th></tr></thead>
+        <tbody id="stampBody"></tbody>
+        <tfoot id="stampFoot"></tfoot>
+      </table>
+    </div>
+    <p class="hint">10월·11월은 그 달 생산율 점프업을 받은 구간(3%·5%·7%)을 고르세요. 12월은 실적 입력으로 자동 계산됩니다(환산 7건 이상 + 생산율 구간). 스탬프 2회 이상부터 지급되며 일반코디만 해당합니다.</p>
+  </section>
+
   <!-- 기준표 -->
   <section class="panel" id="panel-rule" hidden>
     <div class="rule">
@@ -272,7 +302,7 @@ thead.stuck th{box-shadow:inset 0 -1px 0 var(--line-strong),0 6px 8px -6px rgba(
       <ul>
         <li>신규렌탈 1건 = 1.0건</li>
         <li>재렌탈 1건 = 0.5건</li>
-        <li>자가관리 재렌탈 = 0.5건 + 상향인정 0.5건 = 1.0건</li>
+        <li>자가관리 재렌탈 추가 환산 종료 → 재렌탈과 같은 0.5건</li>
       </ul>
     </div>
 
@@ -328,9 +358,27 @@ thead.stuck th{box-shadow:inset 0 -1px 0 var(--line-strong),0 6px 8px -6px rgba(
       <div class="formula">환산생산율 = 환산건수 ÷ 관리계정 × 100</div>
       <div class="formula">생산율 금액 = 환산건수 × 단가 (7건 이상, 3% 이상 달성 시)</div>
     </div>
-    <p class="foot">자세한 사항은 본부 안내 공지를 따릅니다. 3.6.9 보너스는 3.6.9 점프업을 받는 경우(환산 4건 이상)에만 지급됩니다.</p>
+    <div class="rule">
+      <h2>분기스탬프<small>일반 코디만 (법인 미운영) · 26년 마지막 회차</small></h2>
+      <ul>
+        <li>10·11·12월 중 생산율 점프업을 받은 달마다 스탬프 1회</li>
+        <li>2회 이상이면 받은 달마다 그 달 구간의 회당 금액을 지급 (1회는 지급 없음)</li>
+      </ul>
+      <div class="tscroll">
+        <table>
+          <thead><tr><th>수혜 1회당</th><th>3% 구간</th><th>5% 구간</th><th>7% 구간</th></tr></thead>
+          <tbody>
+            <tr><td>2회 달성 시</td><td class="money">5만원</td><td class="money">8만원</td><td class="money">10만원</td></tr>
+            <tr><td>3회 달성 시</td><td class="money">10만원</td><td class="money">13만원</td><td class="money">15만원</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="formula">예) 10월 5% · 11월 3% · 12월 7% → 3회: 13만 + 10만 + 15만 = 38만원</div>
+      <div class="formula">예) 10월 3% · 12월 7% → 2회: 5만 + 10만 = 15만원</div>
+    </div>
+    <p class="foot">자세한 사항은 집안통신·본부 안내 공지를 따릅니다. 3.6.9 보너스는 3.6.9 점프업을 받는 경우(환산 4건 이상)에만 지급됩니다.</p>
   </section>
-  <p class="foot" id="appVer">앱 버전 2026.12.02-2</p>
+  <p class="foot" id="appVer">앱 버전 2026.12.03</p>
 </div>
 
 <script>
@@ -346,7 +394,8 @@ thead.stuck th{box-shadow:inset 0 -1px 0 var(--line-strong),0 6px 8px -6px rgba(
   var BONUS = [[10,250000],[8,180000],[6,120000]], BONUS_MIN = 6;
 
   /* 환산건수는 0.5 단위 → 두 배 값(정수)으로 다뤄 오차 없이 계산 */
-  function hw2(m){ return m.n*2 + m.r + m.s*2; }
+  /* 12월부터 자가관리 재렌탈 추가 환산 종료 → 재렌탈 칸에 합쳐 0.5건 */
+  function hw2(m){ return m.n*2 + m.r; }
   function price369(h2){ for(var i=0;i<TIERS369.length;i++){ if(h2 >= TIERS369[i][0]*2) return TIERS369[i][1]; } return 0; }
 
   function calc(m){
@@ -358,16 +407,16 @@ thead.stuck th{box-shadow:inset 0 -1px 0 var(--line-strong),0 6px 8px -6px rgba(
     if(p > 0){ for(var b=0;b<BONUS.length;b++){ if(jOk >= BONUS[b][0]){ jcb = BONUS[b][1]; break; } } }
     var bonusBlocked = !p && jOk >= BONUS_MIN;
     var syRate = m.m > 0 ? (h2/2) / m.m * 100 : null;
-    var syPrice = 0, syReason = '';
+    var syPrice = 0, syTier = 0, syReason = '';
     if(!m.ilban) syReason = '일반코디 아님';
     else if(!m.m) syReason = '관리계정 입력 필요';
     else if(h2 < 14) syReason = '환산 7건 미만';
     else {
-      for(var i=0;i<SY_LEVELS.length;i++){ if(h2*100 >= SY_LEVELS[i][0]*2*m.m){ syPrice = SY_LEVELS[i][1]; break; } }
+      for(var i=0;i<SY_LEVELS.length;i++){ if(h2*100 >= SY_LEVELS[i][0]*2*m.m){ syPrice = SY_LEVELS[i][1]; syTier = SY_LEVELS[i][0]; break; } }
       if(!syPrice) syReason = '생산율 3% 미달';
     }
     var sy = h2 * syPrice / 2;
-    return { h2:h2, p:p, a369:a369, cap369: false, jcb:jcb, bonusBlocked:bonusBlocked, atCap: false, syRate:syRate, syPrice:syPrice, sy:sy, syReason:syReason, total:a369+jcb+sy };
+    return { h2:h2, p:p, a369:a369, cap369: false, jcb:jcb, bonusBlocked:bonusBlocked, atCap: false, syRate:syRate, syPrice:syPrice, syTier:syTier, sy:sy, syReason:syReason, total:a369+jcb+sy };
   }
 
   function won(n){ return Math.round(n).toLocaleString('ko-KR') + '원'; }
@@ -381,8 +430,9 @@ thead.stuck th{box-shadow:inset 0 -1px 0 var(--line-strong),0 6px 8px -6px rgba(
     ['김태효',3,3,1,3,234],['전숙경',10,6,0,6,228],['이은이',7,2,0,4,146],['우영미',13,7,0,8,275]
   ];
   var uid = 1;
+  function tier(v){ v = Number(v); return (v === 3 || v === 5 || v === 7) ? v : 0; }
   function cnt(v){ v = Math.floor(Number(v)); return (isFinite(v) && v > 0) ? Math.min(v, 9999) : 0; }
-  function mk(name,n,r,s,j,mg){ return {id:uid++, name:(String(name == null ? '' : name).trim() || '이름 없음').slice(0,10), n:cnt(n), r:cnt(r), s:cnt(s), j:cnt(j), m:cnt(mg), ilban:true}; }
+  function mk(name,n,r,s,j,mg){ return {id:uid++, name:(String(name == null ? '' : name).trim() || '이름 없음').slice(0,10), n:cnt(n), r:Math.min(cnt(r)+cnt(s), 9999), s:0, j:cnt(j), m:cnt(mg), q10:0, q11:0, ilban:true}; }
   var state = { example:true, members: SAMPLE.map(function(a){ return mk.apply(null,a); }) };
 
   function load(){
@@ -394,17 +444,17 @@ thead.stuck th{box-shadow:inset 0 -1px 0 var(--line-strong),0 6px 8px -6px rgba(
       if(carry && d && d.example) return;
       if(d && Array.isArray(d.members)){
         state.example = carry ? false : !!d.example;
-        state.members = d.members.filter(function(x){ return x && typeof x === 'object'; }).map(function(x){ var o = carry ? mk(x.name,0,0,0,0,x.m) : mk(x.name,x.n,x.r,x.s,x.j,x.m); o.ilban = x.ilban !== false; return o; });
+        state.members = d.members.filter(function(x){ return x && typeof x === 'object'; }).map(function(x){ var o = carry ? mk(x.name,0,0,0,0,x.m) : mk(x.name,x.n,x.r,x.s,x.j,x.m); o.ilban = x.ilban !== false; o.q10 = tier(x.q10); o.q11 = tier(x.q11); return o; });
         if(carry) save();
       }
     }catch(e){}
   }
   function save(){
-    try{ localStorage.setItem(KEY, JSON.stringify({example:state.example, members:state.members.map(function(m){ return {name:m.name,n:m.n,r:m.r,s:m.s,j:m.j,m:m.m,ilban:m.ilban}; })})); }catch(e){}
+    try{ localStorage.setItem(KEY, JSON.stringify({example:state.example, members:state.members.map(function(m){ return {name:m.name,n:m.n,r:m.r,j:m.j,m:m.m,q10:m.q10,q11:m.q11,ilban:m.ilban}; })})); }catch(e){}
   }
 
   /* ── 입력표 ── */
-  var FIELDS = [['n','','신규렌탈'],['r','','재렌탈'],['s','','자가관리 재렌탈'],['j','j','정청비음 신규'],['m','mg','관리계정']];
+  var FIELDS = [['n','','신규렌탈'],['r','','재렌탈'],['j','j','정청비음 신규'],['m','mg','관리계정']];
   function renderInput(){
     var html = '';
     state.members.forEach(function(m, i){
@@ -422,13 +472,13 @@ thead.stuck th{box-shadow:inset 0 -1px 0 var(--line-strong),0 6px 8px -6px rgba(
     var t = {n:0,r:0,s:0,j:0,m:0,h2:0,a369:0,jcb:0,sy:0};
     state.members.forEach(function(m){
       var c = calc(m);
-      t.n+=m.n; t.r+=m.r; t.s+=m.s; t.j+=m.j; t.m+=m.m; t.h2+=c.h2; t.a369+=c.a369; t.jcb+=c.jcb; t.sy+=c.sy;
+      t.n+=m.n; t.r+=m.r; t.j+=m.j; t.m+=m.m; t.h2+=c.h2; t.a369+=c.a369; t.jcb+=c.jcb; t.sy+=c.sy;
       var hwEl = document.getElementById('hw-'+m.id);
       if(hwEl) hwEl.textContent = c.h2 ? hwTxt(c.h2) : '-';
       var jEl = document.getElementById('in-'+m.id+'-j');
       if(jEl) jEl.classList.toggle('bad', m.j > m.n);
     });
-    document.getElementById('inFoot').innerHTML = '<tr><td class="nm">팀 합계</td><td>'+t.n+'</td><td>'+t.r+'</td><td>'+t.s+'</td><td>'+t.j+'</td><td>'+t.m+'</td><td class="hw">'+(t.h2?hwTxt(t.h2):'-')+'</td></tr>';
+    document.getElementById('inFoot').innerHTML = '<tr><td class="nm">팀 합계</td><td>'+t.n+'</td><td>'+t.r+'</td><td>'+t.j+'</td><td>'+t.m+'</td><td class="hw">'+(t.h2?hwTxt(t.h2):'-')+'</td></tr>';
     var total = t.a369 + t.jcb + t.sy;
     document.getElementById('sumTotal').innerHTML = Math.round(total).toLocaleString('ko-KR') + '<small>원</small>';
     document.getElementById('sum369').textContent = won(t.a369);
@@ -478,12 +528,52 @@ thead.stuck th{box-shadow:inset 0 -1px 0 var(--line-strong),0 6px 8px -6px rgba(
     document.getElementById('resBody').innerHTML = html;
   }
 
+  /* ── 분기스탬프 (일반코디만): 생산율 점프업 받은 달마다 1회, 2회 이상부터 회당 지급 ── */
+  var STAMP_RATE = { 2:{3:50000, 5:80000, 7:100000}, 3:{3:100000, 5:130000, 7:150000} };
+  function calcStamp(m){
+    var t = [m.q10, m.q11, m.ilban ? calc(m).syTier : 0];
+    var k = t.filter(function(x){ return x > 0; }).length, amt = 0;
+    if(k >= 2) t.forEach(function(x){ if(x) amt += STAMP_RATE[k][x]; });
+    return {tiers:t, k:k, amt:amt};
+  }
+  function tierSel(m, i, f){
+    var v = m[f], h = '<select class="sel'+(v?' on':'')+'" id="st-'+m.id+'-'+f+'" data-i="'+i+'" data-f="'+f+'" aria-label="'+esc(m.name)+' '+(f==='q10'?'10월':'11월')+' 생산율 구간">';
+    [[0,'-'],[3,'3%'],[5,'5%'],[7,'7%']].forEach(function(o){ h += '<option value="'+o[0]+'"'+(v===o[0]?' selected':'')+'>'+o[1]+'</option>'; });
+    return h + '</select>';
+  }
+  function renderStamp(){
+    var html = '', total = 0, who = 0;
+    state.members.forEach(function(m, i){
+      if(!m.ilban){
+        html += '<tr><td class="nm">'+esc(m.name)+'<span class="tag">일반코디 아님</span></td><td colspan="5" class="tier none">분기스탬프 대상 아님</td></tr>';
+        return;
+      }
+      var st = calcStamp(m), d = st.tiers[2];
+      total += st.amt; if(st.amt) who++;
+      html += '<tr><td class="nm">'+esc(m.name)+'</td>'+
+        '<td>'+tierSel(m,i,'q10')+'</td><td>'+tierSel(m,i,'q11')+'</td>'+
+        '<td><span class="tier'+(d?'':' none')+'">'+(d? d+'%' : '-')+'</span></td>'+
+        '<td><span class="st-k'+(st.k>=2?' ok':'')+'">'+st.k+'회</span></td>'+
+        '<td><span class="st-amt'+(st.amt?'':' none')+'">'+(st.amt? Math.round(st.amt).toLocaleString('ko-KR') : '-')+'</span></td></tr>';
+    });
+    document.getElementById('stampBody').innerHTML = html;
+    document.getElementById('stampFoot').innerHTML = '<tr><td class="nm">합계</td><td colspan="4">지급 대상 '+who+'명</td><td class="hw">'+(total? Math.round(total).toLocaleString('ko-KR') : '-')+'</td></tr>';
+    document.getElementById('stampTotal').innerHTML = Math.round(total).toLocaleString('ko-KR') + '<small>원</small>';
+    document.getElementById('stampWho').textContent = who + '명';
+  }
+  document.getElementById('stampBody').addEventListener('change', function(e){
+    var el = e.target; if(!el.dataset || !el.dataset.f) return;
+    var m = state.members[+el.dataset.i]; if(!m) return;
+    m[el.dataset.f] = tier(el.value); save(); renderStamp();
+  });
+
   /* ── 탭 ── */
   var tabs = document.querySelectorAll('.tab');
   function showTab(name){
     tabs.forEach(function(t){ t.setAttribute('aria-selected', t.dataset.tab === name ? 'true' : 'false'); });
-    ['input','result','rule'].forEach(function(n){ document.getElementById('panel-'+n).hidden = n !== name; });
+    ['input','result','stamp','rule'].forEach(function(n){ document.getElementById('panel-'+n).hidden = n !== name; });
     if(name === 'result') renderCards();
+    if(name === 'stamp') renderStamp();
     try{ sessionStorage.setItem(KEY+'-tab', name); }catch(e){}
   }
   tabs.forEach(function(t){ t.addEventListener('click', function(){ showTab(t.dataset.tab); }); });
@@ -525,7 +615,7 @@ thead.stuck th{box-shadow:inset 0 -1px 0 var(--line-strong),0 6px 8px -6px rgba(
   }
   document.getElementById('btnAdd').addEventListener('click', addMember);
   document.getElementById('newName').addEventListener('keydown', function(e){ if(e.key === 'Enter') addMember(); });
-  function clearNumbers(){ state.members.forEach(function(m){ m.n=m.r=m.s=m.j=m.m=0; }); state.example = false; save(); renderInput(); }
+  function clearNumbers(){ state.members.forEach(function(m){ m.n=m.r=m.j=m.m=0; }); state.example = false; save(); renderInput(); }
   document.getElementById('btnWipe').addEventListener('click', function(){
     if(pendingWipe){ clearNumbers(); pendingWipe = false; } else pendingWipe = true;
     renderEditor();
@@ -557,7 +647,7 @@ thead.stuck th{box-shadow:inset 0 -1px 0 var(--line-strong),0 6px 8px -6px rgba(
   renderInput();
   var startTab = 'input';
   try{ startTab = sessionStorage.getItem(KEY+'-tab') || 'input'; }catch(e){}
-  showTab(['input','result','rule'].indexOf(startTab) >= 0 ? startTab : 'input');
+  showTab(['input','result','stamp','rule'].indexOf(startTab) >= 0 ? startTab : 'input');
 })();
 </script>
 <script>

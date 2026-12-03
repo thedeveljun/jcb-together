@@ -1,5 +1,5 @@
 /* 정청비 투게더: 항상 서버의 최신 버전을 먼저 받고(브라우저 임시저장 무시), 인터넷이 끊겼을 때만 저장본 사용 */
-const CACHE = 'jcb-together-v4';
+const CACHE = 'jcb-together-v5';
 const ASSETS = ['./', './index.html', './manifest.json', './icons/icon2-192.png', './icons/icon2-512.png', './icons/apple-touch-icon2.png', './icons/favicon2.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).catch(() => {})); self.skipWaiting(); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('jcb-together-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
